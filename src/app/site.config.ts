@@ -9,8 +9,8 @@ export const siteConfig = {
   product: 'FastFood',
   email: 'contacto@dogosoft.com',
   /** URL para crear el local / iniciar la prueba (app actual). */
-  signupUrl: 'https://dogo-sogft-app-web.vercel.app/registro',
-  loginUrl: 'https://dogo-sogft-app-web.vercel.app/login',
+  signupUrl: 'https://www.dogosoft.app/registro',
+  loginUrl: 'https://www.dogosoft.app/login',
   /** TODO: reemplazar por una carta pública de ejemplo cuando exista. */
   demoCartaUrl: '',
   whatsappUrl:
