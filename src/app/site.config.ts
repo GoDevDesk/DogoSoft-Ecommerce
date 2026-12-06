@@ -134,7 +134,8 @@ export const landingFaqs = [
   { q: '¿Qué es el precio founders?', a: siteConfig.founders.note },
   { q: '¿Me cobran comisión por cada pedido?', a: 'No. Pagás el plan por mes y los pedidos de tu carta son todos tuyos.' },
   { q: '¿Cómo me pagan los clientes de la carta?', a: 'Con Mercado Pago o por transferencia, desde la misma carta.' },
-  { q: '¿Sirve para un kiosco?', a: 'Sí. Tiene códigos de barra, stock, fiado y precios por lista.' },
+  { q: '¿Sirve para un kiosco?', a: 'Sí. El tipo de negocio (kiosco o gastronómico) se elige aparte de a quién le vendés. El kiosco tiene códigos de barra, stock, fiado y precios por lista.' },
+  { q: '¿Vendo a otros negocios, me sirve?', a: 'Sí. El modo proveedor es para negocios que abastecen a otros negocios. No es otra licencia: es una configuración del local, en la misma suscripción. Tiene un punto de venta distinto, registro de clientes y funciones de proveedor. Por otro lado elegís si el negocio es gastronómico o kiosco.' },
   { q: '¿Se conecta con Rappi o PedidosYa?', a: 'Todavía no. Hoy tus clientes piden directo en tu carta, sin comisión.' },
   { q: '¿Hace factura electrónica (AFIP)?', a: 'Todavía no está incluida. Está entre lo próximo que viene.' },
   {

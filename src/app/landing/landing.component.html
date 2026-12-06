@@ -5,7 +5,7 @@
       <img src="assets/logo-88.png" alt="" width="40" height="40">DogoSoft <span>FastFood</span>
     </a>
     <nav class="links" aria-label="Secciones">
-      <a href="#funciones">Funciones</a><a href="#carta">Carta online</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+      <a href="#funciones">Funciones</a><a href="#proveedor">Proveedor</a><a href="#carta">Carta online</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
     </nav>
     <button type="button" class="tgl" (click)="toggleTheme()"
       [attr.aria-label]="theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'">{{ theme === 'dark' ? '☀' : '☾' }}</button>
@@ -16,6 +16,7 @@
   @if (menuOpen) {
     <nav id="menu-movil" class="mmenu" aria-label="Menú">
       <a href="#funciones" (click)="closeMenu()">Funciones</a>
+      <a href="#proveedor" (click)="closeMenu()">Proveedor</a>
       <a href="#carta" (click)="closeMenu()">Carta online</a>
       <a href="#precios" (click)="closeMenu()">Precios</a>
       <a href="#preguntas" (click)="closeMenu()">Preguntas</a>
@@ -31,7 +32,7 @@
   <div class="hero" id="top">
     <div class="w">
       <div>
-        <p class="eyebrow">Para hamburgueserías, pizzerías, rotiserías y kioscos</p>
+        <p class="eyebrow">Para locales gastronómicos, kioscos y proveedores</p>
         <h1>Tu local completo: mostrador, cocina, delivery y carta online. <em>Desde {{ site.prices.starterLabel }}/mes.</em></h1>
         <p class="sub">Sin comisión por pedido. {{ site.trialLabel }} gratis en Pro. Sin instalar nada.</p>
         <a class="fchip" href="#precios"><b>{{ site.founders.badge }}</b><span>{{ site.founders.short }}</span></a>
@@ -147,14 +148,39 @@
 
   <section id="tipos">
     <div class="w">
-      <p class="eyebrow">Tipos de local</p>
-      <h2>Hecho para tu tipo de local</h2>
-      <p class="lead">Elegís el tipo al crear tu local y el sistema se adapta.</p>
-      <div class="types">
-        <div class="type"><span class="ic" aria-hidden="true">🍔</span><span class="badge">Disponible</span><b>Comida rápida y gastronomía</b><span>Hamburgueserías, pizzerías y rotiserías con salón, mostrador y delivery.</span></div>
-        <div class="type"><span class="ic" aria-hidden="true">🏪</span><span class="badge">Disponible</span><b>Kiosco</b><span>Códigos de barra, stock, fiado y precios por lista.</span></div>
-        <div class="type soon"><span class="ic" aria-hidden="true">＋</span><span class="badge s">Pronto</span><b>Más tipos de local</b><span>Vamos a sumar nuevos rubros.</span></div>
+      <p class="eyebrow">Configuración</p>
+      <h2>El mismo sistema, según cómo trabajás</h2>
+      <p class="lead">No es otra licencia. Al crear el local elegís dos cosas, por separado, y el sistema se arma con eso.</p>
+      <div class="axes">
+        <div class="axis">
+          <h3>A quién le vendés</h3>
+          <div class="types">
+            <div class="type"><span class="ic" aria-hidden="true">🛍️</span><span class="badge">Disponible</span><b>A consumidor final</b><span>Vendés al público: mostrador, salón, delivery y carta online.</span></div>
+            <div class="type"><span class="ic" aria-hidden="true">🤝</span><span class="badge">Disponible</span><b>Solo a negocios</b><span>Modo proveedor. Le vendés a otros locales, no al público.</span></div>
+          </div>
+        </div>
+        <div class="axis">
+          <h3>Qué tipo de negocio es</h3>
+          <div class="types">
+            <div class="type"><span class="ic" aria-hidden="true">🍔</span><span class="badge">Disponible</span><b>Gastronómico</b><span>Hamburgueserías, pizzerías, rotiserías y comida con salón, mostrador o elaborados.</span></div>
+            <div class="type"><span class="ic" aria-hidden="true">🏪</span><span class="badge">Disponible</span><b>Kiosco</b><span>Códigos de barra, stock, fiado y precios por lista.</span></div>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="alt" id="proveedor">
+    <div class="w">
+      <p class="eyebrow">Modo proveedor</p>
+      <h2>Para negocios que abastecen a otros negocios</h2>
+      <p class="lead">Si tu negocio es proveedor, el local se configura en modo B2B. Es la misma suscripción: cambia la configuración, no el plan.</p>
+      <ul class="ticks">
+        <li>Un punto de venta distinto, para venderle a negocios</li>
+        <li>Registro de clientes: los negocios a los que les vendés</li>
+        <li>Funciones de proveedor</li>
+      </ul>
+      <p class="lead">Se combina con el tipo de negocio. Un proveedor puede ser gastronómico o kiosco.</p>
     </div>
   </section>
 
@@ -202,7 +228,7 @@
           </article>
         }
       </div>
-      <p class="fine">Precios finales por mes, en pesos argentinos. Se pagan con Mercado Pago.</p>
+      <p class="fine">Precios finales por mes, en pesos argentinos. Se pagan con Mercado Pago. El modo proveedor no es otro plan: es una configuración del local, en la misma suscripción.</p>
     </div>
   </section>
 
@@ -252,10 +278,10 @@
   <div class="w">
     <div>
       <a class="logo" href="#top"><img src="assets/logo-88.png" alt="" width="40" height="40">DogoSoft <span>FastFood</span></a>
-      <p>Sistema para locales gastronómicos y kioscos. Hecho en Argentina.</p>
+      <p>Sistema para locales gastronómicos, kioscos y proveedores. Hecho en Argentina.</p>
       <p>© {{ year }} DogoSoft</p>
     </div>
-    <div><b>Producto</b><a href="#funciones">Funciones</a><a href="#carta">Carta online</a><a href="#precios">Precios</a></div>
+    <div><b>Producto</b><a href="#funciones">Funciones</a><a href="#proveedor">Modo proveedor</a><a href="#carta">Carta online</a><a href="#precios">Precios</a></div>
     <div>
       <b>Contacto</b>
       <a [href]="site.whatsappUrl" target="_blank" rel="noopener">💬 WhatsApp {{ site.whatsappLabel }}</a>
