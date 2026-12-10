@@ -15,7 +15,7 @@ export const siteConfig = {
   demoCartaUrl: '',
   whatsappUrl:
     'https://wa.me/5491121566878?text=' +
-    encodeURIComponent('Hola, quiero saber más de DogoSoft FastFood'),
+    encodeURIComponent('Hola, quiero saber más de DogoSoft'),
   whatsappLabel: '11 2156-6878',
   /** WhatsApp de ventas con el mensaje del plan Enterprise (no tiene alta online). */
   enterpriseWhatsappUrl:
@@ -84,8 +84,8 @@ export const subscriptionPlans: Plan[] = [
     price: siteConfig.prices.starterLabel,
     founders: true,
     afterPrice: siteConfig.founders.starterAfterLabel,
-    blurb: 'Solo carta online, pedidos por WhatsApp.',
-    features: ['Carta con QR y link', 'Tus colores y tu logo', 'Sin comisión por pedido'],
+    blurb: 'Tu tienda online, pedidos por WhatsApp.',
+    features: ['Tienda con QR y link', 'Tus colores y tu logo', 'Sin comisión por pedido'],
     cta: 'Empezar con Starter',
     highlighted: false,
     available: true
@@ -97,11 +97,11 @@ export const subscriptionPlans: Plan[] = [
     price: siteConfig.prices.proLabel,
     founders: true,
     afterPrice: siteConfig.founders.proAfterLabel,
-    blurb: 'Todo el sistema.',
+    blurb: 'La gestión del negocio, el punto de venta y la tienda. Elaboración, cocina y reparto si los usás.',
     features: [
-      'Carta online con pago y seguimiento',
-      'Punto de venta, cocina y delivery',
+      'Punto de venta y tienda online',
       'Stock, caja y reportes',
+      'Modo proveedor, en la misma suscripción',
       'Sin comisión por pedido'
     ],
     cta: 'Probar 1 mes gratis',
@@ -132,10 +132,11 @@ export const landingFaqs = [
   { q: '¿Tengo que instalar algo?', a: 'No. Entrás desde el navegador en la compu, la tablet o el celular.' },
   { q: '¿Cómo funciona el mes gratis?', a: 'Al crear tu local probás el plan Pro completo durante 1 mes.' },
   { q: '¿Qué es el precio founders?', a: siteConfig.founders.note },
-  { q: '¿Me cobran comisión por cada pedido?', a: 'No. Pagás el plan por mes y los pedidos de tu carta son todos tuyos.' },
-  { q: '¿Cómo me pagan los clientes de la carta?', a: 'Con Mercado Pago o por transferencia, desde la misma carta.' },
-  { q: '¿Sirve para un kiosco?', a: 'Sí. El tipo de negocio (kiosco o gastronómico) se elige aparte de a quién le vendés. El kiosco tiene códigos de barra, stock, fiado y precios por lista.' },
-  { q: '¿Vendo a otros negocios, me sirve?', a: 'Sí. El modo proveedor es para negocios que abastecen a otros negocios. No es otra licencia: es una configuración del local, en la misma suscripción. Tiene un punto de venta distinto, registro de clientes y funciones de proveedor. Por otro lado elegís si el negocio es gastronómico o kiosco.' },
+  { q: '¿Me cobran comisión por cada pedido?', a: 'No. Pagás el plan por mes y lo que vendés por la tienda es tuyo.' },
+  { q: '¿Cómo me pagan los clientes de la tienda?', a: 'Con Mercado Pago o por transferencia, desde la misma tienda o carta.' },
+  { q: '¿Sirve si no vendo comida?', a: 'Sí. Es un sistema de gestión para comercios y para quienes elaboran y venden. El punto de venta, el stock, la caja y la tienda online sirven para vender productos. Cocina y reparto se usan solo si tu negocio los necesita.' },
+  { q: '¿Sirve para un kiosco?', a: 'Sí. El tipo de comercio se elige aparte de a quién le vendés. Un kiosco o un comercio de productos tiene códigos de barra, stock, fiado y precios por lista.' },
+  { q: '¿Vendo a otros negocios, me sirve?', a: 'Sí. El modo proveedor es para quien elabora o abastece a otros comercios. No es otra licencia: es una configuración del mismo sistema. Tiene un punto de venta distinto, registro de clientes y funciones de proveedor.' },
   { q: '¿Se conecta con Rappi o PedidosYa?', a: 'Todavía no. Hoy tus clientes piden directo en tu carta, sin comisión.' },
   { q: '¿Hace factura electrónica (AFIP)?', a: 'Todavía no está incluida. Está entre lo próximo que viene.' },
   {

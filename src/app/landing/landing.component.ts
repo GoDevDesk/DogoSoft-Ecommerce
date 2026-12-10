@@ -29,42 +29,42 @@ export class LandingComponent {
   theme: Theme = (this.doc.documentElement.getAttribute('data-theme') as Theme) || 'light';
 
   readonly steps = [
-    { title: 'El cliente pide y paga', text: 'Elige en tu carta online y paga con Mercado Pago o transferencia.' },
-    { title: 'Te llega el aviso', text: 'El pedido entra al local con un aviso de pedido nuevo.' },
-    { title: 'La cocina lo prepara', text: 'Cocina ve qué hay que hacer y marca cuándo está listo.' },
-    { title: 'Sale y lo sigue en vivo', text: 'El repartidor lo lleva y el cliente ve en qué etapa está.' }
+    { title: 'Vendés', text: 'En el punto de venta o en la tienda online, al público o a otros negocios.' },
+    { title: 'Cobrás', text: 'Mercado Pago, transferencia u otros medios, sin comisión por pedido.' },
+    { title: 'Queda registrado', text: 'Stock, clientes y caja se actualizan en el mismo sistema.' },
+    { title: 'Si hay que prepararlo', text: 'Elaboración, cocina o reparto entran al mismo flujo, solo si tu negocio los usa.' }
   ];
 
   // Capturas reales de la app. Los tabs sin captura propia reutilizan la más cercana (ver TODO).
   readonly tabs: FeatureTab[] = [
-    { id: 'pos', title: 'Punto de venta', shot: 'assets/media/app-pos.png', alt: 'Punto de venta de DogoSoft FastFood',
-      points: ['Tomá pedidos de salón, para llevar y delivery', 'Cobrá con varios medios de pago', 'Mandá el pedido a la cocina con un toque'] },
-    { id: 'cocina', title: 'Cocina', shot: 'assets/media/cocina.jpg', alt: 'Pantalla de cocina',
-      points: ['Cada pedido entra a la pantalla de cocina', 'Marcá en preparación y listo', 'Mostrador, delivery y web en un solo flujo'] },
+    { id: 'pos', title: 'Punto de venta', shot: 'assets/media/app-pos.png', alt: 'Punto de venta de DogoSoft',
+      points: ['Vendé en mostrador, salón o a otros negocios', 'Cobrá con varios medios de pago', 'En modo proveedor, el punto de venta es otro'] },
     { id: 'stock', title: 'Stock y compras', shot: 'assets/media/app-productos.png', alt: 'Productos y stock',
-      points: ['Stock por producto con alertas', 'Cargá compras a proveedores', 'Recetas e insumos que se descuentan solos'] },
-    { id: 'precios', title: 'Listas de precios', shot: 'assets/media/app-productos.png', alt: 'Listas de precios',
-      points: ['Un precio por canal: salón, delivery y carta', 'Margen sobre costo o precio a mano', 'Cambiá precios en segundos'] },
-    { id: 'delivery', title: 'Delivery y repartidores', shot: 'assets/media/seguimiento-pedido.jpg', alt: 'Seguimiento de delivery',
-      points: ['Asigná cada pedido a un repartidor', 'Recargo de envío configurable', 'El cliente sigue el pedido en vivo'] },
+      points: ['Stock por producto con alertas', 'Cargá compras a tus proveedores', 'Si elaborás, las recetas descuentan los insumos'] },
     { id: 'caja', title: 'Caja y cuentas', shot: 'assets/media/app-cuentas.png', alt: 'Caja y cuentas',
-      points: ['Apertura y cierre de caja', 'Efectivo, deudas y proveedores', 'El resultado del local, claro'] },
+      points: ['Apertura y cierre de caja', 'Efectivo, deudas y proveedores', 'El resultado del negocio, claro'] },
     { id: 'reportes', title: 'Reportes', shot: 'assets/media/app-reportes.png', alt: 'Reportes de ventas',
-      points: ['Qué se vende y cuánto', 'Ventas por período y por producto', 'El día del local desde el celular'] },
+      points: ['Qué se vende y cuánto', 'Ventas por período y por producto', 'El día del negocio desde el celular'] },
+    { id: 'precios', title: 'Listas de precios', shot: 'assets/media/app-productos.png', alt: 'Listas de precios',
+      points: ['Un precio por canal: mostrador, reparto y tienda', 'Margen sobre costo o precio a mano', 'Cambiá precios en segundos'] },
     { id: 'equipo', title: 'Equipo y permisos', shot: 'assets/media/app-dashboard.png', alt: 'Panel del dueño',
-      points: ['Dueño, administrador, cajero y cocina', 'Cada rol ve solo lo suyo', 'Permisos que ajustás vos'] }
+      points: ['Dueño, administrador, cajero y preparación', 'Cada rol ve solo lo suyo', 'Permisos que ajustás vos'] },
+    { id: 'cocina', title: 'Elaboración y cocina', shot: 'assets/media/cocina.jpg', alt: 'Pantalla de preparación',
+      points: ['Para quien elabora o tiene cocina', 'Marcá en preparación y listo', 'Mostrador, reparto y tienda en un solo flujo'] },
+    { id: 'delivery', title: 'Reparto', shot: 'assets/media/seguimiento-pedido.jpg', alt: 'Seguimiento de un pedido',
+      points: ['Asigná cada pedido a quien lo lleva', 'Recargo de envío configurable', 'El cliente sigue el pedido en vivo'] }
   ];
   activeTab = this.tabs[0];
 
   // Fuentes: Pedix, datos de Lucas (17/10/2026). Fudo: https://fu.do/es-ar/precios/ (consultado 17/10/2026):
   // Plan Inicial $ 22.500, Avanzado $ 43.900 (stock y reportes), Pro $ 69.500 (listas de precios). Revisar periódicamente.
   readonly comparison: { f: string; us: string; pedix: string; fudo: string }[] = [
-    { f: 'Carta online', us: '✓', pedix: '✓', fudo: '✓' },
+    { f: 'Tienda online', us: '✓', pedix: '✓', fudo: '✓' },
     { f: 'Punto de venta', us: '✓', pedix: '✕', fudo: '✓' },
-    { f: 'Cocina', us: '✓', pedix: '✕', fudo: '✓' },
+    { f: 'Elaboración y cocina', us: '✓', pedix: '✕', fudo: '✓' },
     { f: 'Stock', us: '✓', pedix: '✕', fudo: '✓' },
     { f: 'Caja', us: '✓', pedix: '✕', fudo: '✓' },
-    { f: 'Delivery y repartidores', us: '✓', pedix: '✕', fudo: '✓' },
+    { f: 'Reparto', us: '✓', pedix: '✕', fudo: '✓' },
     { f: 'Sin comisión por pedido', us: '✓', pedix: '✓', fudo: '✓' },
     { f: 'Precio por mes', us: siteConfig.prices.proLabel, pedix: '$\u00a019.900', fudo: 'Desde $\u00a043.900*' }
   ];
