@@ -34,8 +34,7 @@
       <div>
         <p class="eyebrow">Gestión para comercios, proveedores y quien elabora para vender</p>
         <h1>El sistema de gestión de tu negocio, con punto de venta y tienda online. <em>Desde {{ site.prices.starterLabel }}/mes.</em></h1>
-        <p class="sub">Vendé al público o a otros negocios. Sin comisión por pedido. {{ site.trialLabel }} gratis en Pro.</p>
-        <a class="fchip" href="#precios"><b>{{ site.founders.badge }}</b><span>{{ site.founders.short }}</span></a>
+        <p class="sub">Vendé al público o a otros negocios. Sin comisión por pedido. {{ site.trialLabel }} gratis en Pro + Agents.</p>
         <div class="ctas">
           <a class="btn p" [href]="site.signupUrl">Crear mi local gratis</a>
           @if (site.demoCartaUrl) {
@@ -159,11 +158,11 @@
   <section class="alt" id="comparativa">
     <div class="w">
       <p class="eyebrow">Comparativa</p>
-      <h2>Lo que pagás en otros, acá cuesta menos.</h2>
-      <p class="lead">Una tienda sola no alcanza para manejar el negocio. DogoSoft Pro junta la gestión y la venta.</p>
+      <h2>Gestión, venta y agentes, en un solo plan.</h2>
+      <p class="lead">Pro + Agents junta el punto de venta, la tienda y los agentes. Starter es solo la tienda.</p>
       <div class="cmp">
         <table>
-          <thead><tr><th scope="col"><span class="sr">Función</span></th><th scope="col" class="us">DogoSoft Pro</th>
+          <thead><tr><th scope="col"><span class="sr">Función</span></th><th scope="col" class="us">Pro + Agents</th>
             <th scope="col">Pedix<br><span class="q">carta online</span></th><th scope="col">Fudo<br><span class="q">sistema de gestión</span></th></tr></thead>
           <tbody>
             @for (r of comparison; track r.f) {
@@ -181,7 +180,7 @@
         </table>
       </div>
       <p class="fine">* Fudo: plan Avanzado (con stock y reportes) $ 43.900/mes; las listas de precios están en su plan Pro, $ 69.500/mes. Precios públicos de fu.do consultados el 17/10/2026; pueden cambiar.</p>
-      <p class="fine">DogoSoft Pro {{ site.prices.proLabel }}/mes: {{ site.founders.note }}</p>
+      <p class="fine">Pro + Agents {{ site.prices.proAgentsLabel }}/mes. Starter {{ site.prices.starterLabel }}/mes.</p>
     </div>
   </section>
 
@@ -189,35 +188,19 @@
     <div class="w">
       <p class="eyebrow">Precios</p>
       <h2>Precios simples, sin comisión por pedido</h2>
-      <div class="founders" role="note">
-        <span class="fbadge">{{ site.founders.badge }}</span>
-        <p>{{ site.founders.note }}</p>
-      </div>
       <div class="plans">
         @for (p of plans; track p.id) {
           <article class="plan" [class.hl]="p.highlighted" [class.off]="!p.available" [attr.aria-disabled]="!p.available || null">
             @if (p.tag) { <span class="tag">{{ p.tag }}</span> }
             @if (!p.available) { <span class="badge s">No disponible · Próximamente</span> }
-            @if (p.founders) { <span class="fbadge">{{ site.founders.badge }}</span> }
             @if (p.id === 'enterprise') { <span class="badge">Multisucursal y franquicias</span> }
             <h3>{{ p.name }}</h3>
-            @if (p.perLocation?.length) { <p class="muted">{{ p.blurb }}</p> }
             @if (p.price) {
               <div class="price">{{ p.price }}<small> /mes</small></div>
-              @if (p.afterPrice) { <p class="after">Congelado 6 meses. Después, {{ p.afterPrice }}/mes.</p> }
-              @if (p.priceNote) { <p class="after">{{ p.priceNote }}</p> }
-              @if (p.perLocation?.length) {
-                <dl class="perloc">
-                  @for (r of p.perLocation; track r.label) {
-                    <div><dt>{{ r.label }}</dt><dd><b>{{ r.price }}</b><small>/mes</small><span>{{ r.note }}</span></dd></div>
-                  }
-                </dl>
-              }
-              @if (p.example) { <p class="ex">{{ p.example }}</p> }
             } @else {
-              <div class="price soon">Próximamente</div>
+              <div class="price soon">A presupuesto</div>
             }
-            @if (!p.perLocation?.length) { <p class="muted">{{ p.blurb }}</p> }
+            <p class="muted">{{ p.blurb }}</p>
             @if (p.features.length) { <ul>@for (f of p.features; track f) { <li>{{ f }}</li> }</ul> }
             @if (p.contactUrl) {
               <a class="btn" [href]="p.contactUrl" target="_blank" rel="noopener">{{ p.cta }}</a>
@@ -229,7 +212,7 @@
           </article>
         }
       </div>
-      <p class="fine">Precios finales por mes, en pesos argentinos. Se pagan con Mercado Pago. El modo proveedor no es otro plan: es una configuración del negocio, en la misma suscripción.</p>
+      <p class="fine">Starter y Pro + Agents se pagan por mes con Mercado Pago. Enterprise se cotiza por WhatsApp. El modo proveedor no es otro plan: es una configuración del negocio, en la misma suscripción.</p>
     </div>
   </section>
 

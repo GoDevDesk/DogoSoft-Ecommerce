@@ -66,7 +66,7 @@ export class LandingComponent {
     { f: 'Caja', us: '✓', pedix: '✕', fudo: '✓' },
     { f: 'Reparto', us: '✓', pedix: '✕', fudo: '✓' },
     { f: 'Sin comisión por pedido', us: '✓', pedix: '✓', fudo: '✓' },
-    { f: 'Precio por mes', us: siteConfig.prices.proLabel, pedix: '$\u00a019.900', fudo: 'Desde $\u00a043.900*' }
+    { f: 'Precio por mes', us: siteConfig.prices.proAgentsLabel, pedix: '$\u00a019.900', fudo: 'Desde $\u00a043.900*' }
   ];
 
   toggleTheme(): void {
