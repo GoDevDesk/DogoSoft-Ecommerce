@@ -1,29 +1,28 @@
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="hdr">
   <div class="w">
-    <a class="logo" href="#top" aria-label="DogoSoft FastFood, inicio">
-      <img src="assets/logo-88.png" alt="" width="40" height="40">DogoSoft <span>FastFood</span>
+    <a class="logo" href="#top" aria-label="DogoSoft, inicio">
+      <img src="assets/logo-circle.png" alt="" width="40" height="40">{{ site.brand }}
     </a>
     <nav class="links" aria-label="Secciones">
-      <a href="#proveedor">Proveedor</a><a href="#funciones">Gestión</a><a href="#carta">Tienda</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+      <a href="#planes">Planes</a>
+      <a href="#agents">Pro + Agents</a>
+      <a href="#enterprise">Enterprise</a>
+      <a [href]="site.loginUrl">Login</a>
     </nav>
     <button type="button" class="tgl" (click)="toggleTheme()"
       [attr.aria-label]="theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'">{{ theme === 'dark' ? '☀' : '☾' }}</button>
-    <a class="btn p hbtn" [href]="site.signupUrl">Probar gratis</a>
+    <a class="btn p hbtn" [href]="site.signupUrl">Empezar 14 días gratis</a>
     <button type="button" class="hb" aria-label="Menú" [attr.aria-expanded]="menuOpen" aria-controls="menu-movil"
       (click)="menuOpen = !menuOpen">{{ menuOpen ? '✕' : '☰' }}</button>
   </div>
   @if (menuOpen) {
     <nav id="menu-movil" class="mmenu" aria-label="Menú">
-      <a href="#proveedor" (click)="closeMenu()">Proveedor</a>
-      <a href="#funciones" (click)="closeMenu()">Gestión</a>
-      <a href="#carta" (click)="closeMenu()">Tienda</a>
-      <a href="#precios" (click)="closeMenu()">Precios</a>
-      <a href="#preguntas" (click)="closeMenu()">Preguntas</a>
-      <a [href]="site.loginUrl">Ingresar</a>
-      <button type="button" class="mtgl" (click)="toggleTheme()">
-        {{ theme === 'dark' ? '☀ Modo claro' : '☾ Modo oscuro' }}
-      </button>
+      <a href="#planes" (click)="closeMenu()">Planes</a>
+      <a href="#agents" (click)="closeMenu()">Pro + Agents</a>
+      <a href="#enterprise" (click)="closeMenu()">Enterprise</a>
+      <a [href]="site.loginUrl" (click)="closeMenu()">Login</a>
+      <a class="btn p" [href]="site.signupUrl">Empezar 14 días gratis</a>
     </nav>
   }
 </header>
@@ -32,206 +31,198 @@
   <div class="hero" id="top">
     <div class="w">
       <div>
-        <p class="eyebrow">Gestión para comercios, proveedores y quien elabora para vender</p>
-        <h1>El sistema de gestión de tu negocio, con punto de venta y tienda online. <em>Desde {{ site.prices.starterLabel }}/mes.</em></h1>
-        <p class="sub">Vendé al público o a otros negocios. Sin comisión por pedido. {{ site.trialLabel }} gratis en Pro + Agents.</p>
+        <h1>Gestioná tu local en un solo lugar.</h1>
+        <p class="sub lead-wide">
+          POS, stock, compras, tesorería y tienda online. En Pro + Agents, asistentes con IA que leen tus datos y te ayudan a decidir — con tu OK.
+        </p>
         <div class="ctas">
-          <a class="btn p" [href]="site.signupUrl">Crear mi local gratis</a>
-          @if (site.demoCartaUrl) {
-            <a class="btn g" [href]="site.demoCartaUrl" target="_blank" rel="noopener">Ver una carta de ejemplo ↗</a>
-          } @else {
-            <a class="btn g" href="#carta">Ver la tienda online</a>
-          }
+          <a class="btn p" [href]="site.signupUrl">Empezar 14 días gratis</a>
+          <a class="btn s" [href]="site.signupUrl">Solo carta online (Starter)</a>
+          <a class="btn g" [href]="site.loginUrl">Ya tengo cuenta</a>
         </div>
+        <p class="fine hero-legal">{{ site.heroLegal }}</p>
       </div>
       <div class="dev" aria-hidden="true">
         <div class="lap"><div class="scr"><img src="assets/media/app-pos.png" alt="" width="1024" height="482"></div></div>
-        <div class="phone framed"><img src="assets/media/carta/hero-tienda.webp" alt="Tienda online de DogoSoft en el celular: categorías de la carta" width="370" height="758"></div>
+        <div class="phone framed"><img src="assets/media/carta/hero-tienda.webp" alt="Tienda online en el celular" width="370" height="758"></div>
       </div>
     </div>
   </div>
 
-  <div class="trust">
-    <div class="w"><span>Pagos con Mercado Pago</span><span>Sin comisión por pedido</span><span>Soporte por WhatsApp</span><span>Hecho en Argentina</span></div>
-  </div>
-
-  <section id="proveedor">
+  <section class="alt" id="trial">
     <div class="w">
-      <p class="eyebrow">Proveedores</p>
-      <h2>Si elaborás y le vendés a otros negocios</h2>
-      <p class="lead">El modo proveedor es para quien produce o abastece comercios. No es otra licencia: es una configuración del mismo sistema.</p>
-      <ul class="ticks">
-        <li>Un punto de venta distinto, para venderle a negocios</li>
-        <li>Registro de clientes: los comercios a los que les vendés</li>
-        <li>Funciones de proveedor</li>
-        <li>Stock e insumos si elaborás lo que vendés</li>
-      </ul>
-      <p class="lead">También sirve si vendés al público. La gastronomía es una forma de usarlo, no la única.</p>
-    </div>
-  </section>
-
-  <section class="alt" id="tipos">
-    <div class="w">
-      <p class="eyebrow">Para quién es</p>
-      <h2>Un sistema de gestión, no solo un local de comida</h2>
-      <p class="lead">Elegís a quién le vendés y qué tipo de comercio es. Las dos cosas van por separado, en la misma suscripción.</p>
-      <div class="axes">
-        <div class="axis">
-          <h3>A quién le vendés</h3>
-          <div class="types">
-            <div class="type"><span class="ic" aria-hidden="true">🛍️</span><span class="badge">Disponible</span><b>Al público</b><span>Consumidor final: punto de venta y tienda online.</span></div>
-            <div class="type"><span class="ic" aria-hidden="true">🤝</span><span class="badge">Disponible</span><b>Solo a negocios</b><span>Modo proveedor. Elaborás o abastecés a otros comercios.</span></div>
-          </div>
-        </div>
-        <div class="axis">
-          <h3>Qué comercio es</h3>
-          <div class="types">
-            <div class="type"><span class="ic" aria-hidden="true">🏪</span><span class="badge">Disponible</span><b>Comercio y kiosco</b><span>Venta de productos, códigos de barra, stock, fiado y precios por lista.</span></div>
-            <div class="type"><span class="ic" aria-hidden="true">🍔</span><span class="badge">Disponible</span><b>Gastronómico</b><span>Salón, mostrador y cocina, cuando tu negocio los usa.</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="funciones">
-    <div class="w">
-      <p class="eyebrow">Gestión</p>
-      <h2>La gestión del negocio, en un lugar</h2>
-      <div class="tabs" role="tablist" aria-label="Funciones">
-        @for (t of tabs; track t.id; let i = $index) {
-          <button type="button" class="tab" role="tab" [id]="'tab-' + t.id" [class.on]="t === activeTab"
-            [attr.aria-selected]="t === activeTab" [attr.tabindex]="t === activeTab ? 0 : -1" aria-controls="tab-panel"
-            (click)="selectTab(i)" (keydown)="onTabKey($event, i)">{{ t.title }}</button>
+      <p class="eyebrow">Alta nueva</p>
+      <h2>Elegí cómo empezar la prueba</h2>
+      <p class="lead">Los dos caminos tienen 14 días gratis. Después elegís plan desde Suscripción en la app.</p>
+      <div class="trial-paths">
+        @for (t of trialPaths; track t.title) {
+          <article class="path" [class.path-hl]="t.primary">
+            <h3>{{ t.title }}</h3>
+            <p>{{ t.text }}</p>
+            <a class="btn" [class.p]="t.primary" [href]="site.signupUrl">{{ t.cta }}</a>
+          </article>
         }
       </div>
-      <div class="feat" id="tab-panel" role="tabpanel" [attr.aria-labelledby]="'tab-' + activeTab.id">
-        <div>
-          <h3>{{ activeTab.title }}</h3>
-          <ul class="ticks">@for (p of activeTab.points; track p) { <li>{{ p }}</li> }</ul>
-        </div>
-        <div class="shot"><img [src]="activeTab.shot" [alt]="activeTab.alt" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="rubros">
+    <div class="w">
+      <p class="eyebrow">Rubros</p>
+      <h2>Hecho para tu tipo de local</h2>
+      <p class="lead">Elegís canal y rubro al crear el local; el menú y la demo se adaptan. Podés cambiar rubro después desde Configuración.</p>
+      <div class="rubros">
+        @for (r of rubros; track r.title) {
+          <article class="rubro">
+            <span class="material-icons" aria-hidden="true">{{ r.icon }}</span>
+            <h3>{{ r.title }}</h3>
+            <p>{{ r.text }}</p>
+          </article>
+        }
       </div>
     </div>
   </section>
 
-  <section class="alt" id="carta">
-    <div class="w two">
+  <section class="alt" id="modulos">
+    <div class="w">
+      <p class="eyebrow">Módulos</p>
+      <h2>Todo lo que corre tu negocio</h2>
+      <div class="mod-grid">
+        @for (g of moduleGroups; track g.title) {
+          <article class="mod">
+            <div class="mod-head">
+              <span class="material-icons" aria-hidden="true">{{ g.icon }}</span>
+              <h3>{{ g.title }}</h3>
+            </div>
+            <ul>
+              @for (item of g.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="w two agents-layout">
       <div>
-        <p class="eyebrow">Tienda online</p>
-        <h2>Tu tienda o tu carta, sin comisión.</h2>
-        <p class="lead">Compartí un link o un QR. Sirve como tienda de productos o como carta, según lo que vendas.</p>
+        <p class="eyebrow">Pro + Agents</p>
+        <h2>{{ agents.title }}</h2>
+        <p class="lead">{{ agents.lead }}</p>
         <ul class="ticks">
-          <li>QR y link para compartir</li><li>Tus colores, tu logo y tu portada</li><li>Productos, combos y extras</li>
-          <li>Pago con Mercado Pago o transferencia</li><li>Seguimiento del pedido para tu cliente</li>
+          @for (b of agents.bullets; track b) {
+            <li>{{ b }}</li>
+          }
         </ul>
-        @if (site.demoCartaUrl) {
-          <a class="btn p" [href]="site.demoCartaUrl" target="_blank" rel="noopener">Ver tienda demo ↗</a>
-        } @else {
-          <a class="btn p" [href]="site.signupUrl">Crear mi tienda gratis</a>
-        }
+        <p class="trust-line"><strong>{{ agents.trust }}</strong></p>
+        <a class="btn p" [href]="site.signupUrl">Incluido en Pro + Agents — Probar 14 días</a>
       </div>
-      <div class="duo">
-        <div class="mini"><img src="assets/media/carta/categoria.webp" alt="Categorías de la tienda online" width="440" height="952" loading="lazy"></div>
-        <div class="mini low"><img src="assets/media/carta/combo.webp" alt="Personalizar un producto de la tienda" width="440" height="952" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="recorrido">
-    <div class="w">
-      <p class="eyebrow">Cómo funciona</p>
-      <h2>De la venta a la caja</h2>
-      <p class="lead">Entrá por el punto de venta o por la tienda. El stock, los clientes y la caja quedan en el mismo sistema.</p>
-      <ol class="steps">
-        @for (s of steps; track s.title; let i = $index) {
-          <li class="step"><span class="n">{{ i + 1 }}</span><div><b>{{ s.title }}</b><span>{{ s.text }}</span></div></li>
-        }
-      </ol>
-      <div class="stepshots">
-        <div class="mini"><img src="assets/media/carta/pago.webp" alt="Pago con transferencia en la carta online" width="440" height="952" loading="lazy"></div>
-        <div class="mini"><img src="assets/media/carta/seguimiento.webp" alt="Seguimiento del pedido en vivo" width="440" height="952" loading="lazy"></div>
+      <div class="agents-mock" aria-hidden="true">
+        <div class="agents-chat">
+          <p><b>Encargado</b> — Consulté ventas de ayer: $ 284.500 en mostrador y $ 41.200 en tienda.</p>
+          <p class="card">¿Confirmás actualizar precios de la lista Delivery +8%? <span>Aprobar · Rechazar</span></p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="alt" id="comparativa">
     <div class="w">
-      <p class="eyebrow">Comparativa</p>
-      <h2>Gestión, venta y agentes, en un solo plan.</h2>
-      <p class="lead">Pro + Agents junta el punto de venta, la tienda y los agentes. Starter es solo la tienda.</p>
+      <p class="eyebrow">Comparación</p>
+      <h2>Starter vs Pro + Agents</h2>
       <div class="cmp">
         <table>
-          <thead><tr><th scope="col"><span class="sr">Función</span></th><th scope="col" class="us">Pro + Agents</th>
-            <th scope="col">Pedix<br><span class="q">carta online</span></th><th scope="col">Fudo<br><span class="q">sistema de gestión</span></th></tr></thead>
+          <thead>
+            <tr>
+              <th scope="col">Incluye</th>
+              <th scope="col">Starter</th>
+              <th scope="col" class="us">Pro + Agents</th>
+            </tr>
+          </thead>
           <tbody>
-            @for (r of comparison; track r.f) {
+            @for (row of planComparison; track row.feature) {
               <tr>
-                <th scope="row">{{ r.f }}</th>
-                <td class="us y">{{ r.us }}</td>
-                @for (c of [r.pedix, r.fudo]; track $index) {
-                  <td [class.y]="c === '✓'" [class.n]="c === '✕'">
-                    @switch (c) { @case ('✓') { <span aria-label="Sí">✓</span> } @case ('✕') { <span aria-label="No">✕</span> } @default { {{ c }} } }
-                  </td>
-                }
+                <th scope="row">{{ row.feature }}</th>
+                <td>{{ row.starter }}</td>
+                <td class="us">{{ row.proAgents }}</td>
               </tr>
             }
           </tbody>
         </table>
       </div>
-      <p class="fine">* Fudo: plan Avanzado (con stock y reportes) $ 43.900/mes; las listas de precios están en su plan Pro, $ 69.500/mes. Precios públicos de fu.do consultados el 17/10/2026; pueden cambiar.</p>
-      <p class="fine">Pro + Agents {{ site.prices.proAgentsLabel }}/mes. Starter {{ site.prices.starterLabel }}/mes.</p>
     </div>
   </section>
 
-  <section id="precios">
+  <section id="planes">
     <div class="w">
-      <p class="eyebrow">Precios</p>
-      <h2>Precios simples, sin comisión por pedido</h2>
+      <p class="eyebrow">Planes</p>
+      <h2>Starter, Pro + Agents o Enterprise</h2>
+      <p class="lead">{{ site.pricesInAppNote }} No vendemos el plan Pro clásico sin agentes.</p>
+      <div class="cmp plan-commercial">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Plan</th>
+              <th scope="col">Para quién</th>
+              <th scope="col">Incluye</th>
+              <th scope="col">No incluye</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of commercialTable; track row.plan) {
+              <tr>
+                <th scope="row">{{ row.plan }}</th>
+                <td>{{ row.audience }}</td>
+                <td>{{ row.includes }}</td>
+                <td>{{ row.excludes }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
       <div class="plans">
         @for (p of plans; track p.id) {
-          <article class="plan" [class.hl]="p.highlighted" [class.off]="!p.available" [attr.aria-disabled]="!p.available || null">
-            @if (p.tag) { <span class="tag">{{ p.tag }}</span> }
-            @if (!p.available) { <span class="badge s">No disponible · Próximamente</span> }
-            @if (p.id === 'enterprise') { <span class="badge">Multisucursal y franquicias</span> }
+          <article class="plan" [class.hl]="p.highlighted" [id]="p.id === 'enterprise' ? 'enterprise' : null">
+            @if (p.tag) { <span class="pill">{{ p.tag }}</span> }
             <h3>{{ p.name }}</h3>
             @if (p.price) {
               <div class="price">{{ p.price }}<small> /mes</small></div>
             } @else {
-              <div class="price soon">A presupuesto</div>
+              <div class="price soon">{{ p.priceHint }}</div>
             }
             <p class="muted">{{ p.blurb }}</p>
-            @if (p.features.length) { <ul>@for (f of p.features; track f) { <li>{{ f }}</li> }</ul> }
+            <ul>@for (f of p.features; track f) { <li>{{ f }}</li> }</ul>
             @if (p.contactUrl) {
-              <a class="btn" [href]="p.contactUrl" target="_blank" rel="noopener">{{ p.cta }}</a>
-            } @else if (p.available) {
-              <a class="btn" [class.p]="p.highlighted" [href]="site.signupUrl">{{ p.cta }}</a>
+              <a class="btn" [class.p]="p.highlighted" [href]="p.contactUrl" target="_blank" rel="noopener">{{ p.cta }}</a>
             } @else {
-              <a class="btn" [href]="site.whatsappUrl" target="_blank" rel="noopener">{{ p.cta }}</a>
+              <a class="btn" [class.p]="p.highlighted" [href]="site.signupUrl">{{ p.cta }}</a>
             }
           </article>
         }
       </div>
-      <p class="fine">Starter y Pro + Agents se pagan por mes con Mercado Pago. Enterprise se cotiza por WhatsApp. El modo proveedor no es otro plan: es una configuración del negocio, en la misma suscripción.</p>
     </div>
   </section>
 
-  <!-- PROVISORIO: testimonio redactado por nosotros, pendiente de aprobación del dueño de Smash Delirio Burger
-       (falta foto y nombre). No difundir hasta tener su OK. -->
-  <section class="alt">
+  <section class="alt" id="enterprise-block">
     <div class="w narrow">
-      <p class="eyebrow">Lo usan</p>
-      <h2>Un local que ya lo usa</h2>
-      <figure class="quote">
-        <blockquote>«Antes anotábamos los pedidos en papel y se nos mezclaban. Ahora entran por la carta, cocina los ve al toque y cerramos la caja sin hacer cuentas a mano.»</blockquote>
-        <figcaption class="who"><img class="av" src="assets/media/smash-delirio-logo.webp" alt="Logo de Smash Delirio Burger" width="56" height="56" loading="lazy" decoding="async"><div><b>Smash Delirio Burger</b><div class="muted">Hamburguesería</div></div></figcaption>
-      </figure>
+      <p class="eyebrow">Enterprise</p>
+      <h2>Enterprise — multisucursal</h2>
+      <p class="lead">Para cadenas y franquicias: licencias por local, consolidado multisucursal, implementación y soporte a medida. Precio según cantidad de locales y necesidades.</p>
+      <ul class="ticks">
+        <li>Licencias por local</li>
+        <li>Consolidado multisucursal</li>
+        <li>Implementación y soporte a medida</li>
+        <li>Sin comisión por pedido en la web</li>
+      </ul>
+      <a class="btn p" [href]="site.enterpriseWhatsappUrl" target="_blank" rel="noopener">Pedir presupuesto</a>
     </div>
   </section>
 
   <section id="preguntas">
     <div class="w">
-      <p class="eyebrow">Preguntas</p>
+      <p class="eyebrow">FAQ</p>
       <h2>Preguntas frecuentes</h2>
       <div class="faq">
         @for (f of faqs; track f.q; let i = $index) {
@@ -248,11 +239,11 @@
 
   <section class="final">
     <div class="w">
-      <h2>Empezá a gestionar tu negocio.</h2>
-      <p>Creá tu cuenta, cargá lo que vendés y usalo en el punto de venta o en la tienda.</p>
+      <h2>Gestioná tu local con DogoSoft</h2>
+      <p>14 días gratis. Después, planes en pesos argentinos desde la app.</p>
       <div class="ctas">
-        <a class="btn p" [href]="site.signupUrl">Crear mi local gratis</a>
-        <a class="btn g" [href]="site.whatsappUrl" target="_blank" rel="noopener">💬 Hablar por WhatsApp</a>
+        <a class="btn p" [href]="site.signupUrl">Empezar 14 días gratis</a>
+        <a class="btn g" [href]="site.enterpriseWhatsappUrl" target="_blank" rel="noopener">Enterprise — pedir presupuesto</a>
       </div>
     </div>
   </section>
@@ -261,23 +252,20 @@
 <footer class="ftr">
   <div class="w">
     <div>
-      <a class="logo" href="#top"><img src="assets/logo-88.png" alt="" width="40" height="40">DogoSoft <span>FastFood</span></a>
-      <p>Sistema de gestión para comercios y proveedores. También para locales gastronómicos. Hecho en Argentina.</p>
+      <a class="logo" href="#top"><img src="assets/logo-circle.png" alt="" width="40" height="40">{{ site.brand }}</a>
+      <p>Sistema cloud multi-tenant para comercios en Argentina.</p>
       <p>© {{ year }} DogoSoft</p>
     </div>
-    <div><b>Producto</b><a href="#proveedor">Proveedores</a><a href="#funciones">Gestión</a><a href="#carta">Tienda</a><a href="#precios">Precios</a></div>
+    <div><b>Producto</b><a href="#planes">Planes</a><a href="#agents">Pro + Agents</a><a href="#rubros">Rubros</a></div>
     <div>
       <b>Contacto</b>
-      <a [href]="site.whatsappUrl" target="_blank" rel="noopener">💬 WhatsApp {{ site.whatsappLabel }}</a>
+      <a [href]="site.enterpriseWhatsappUrl" target="_blank" rel="noopener">Enterprise — WhatsApp</a>
       <a [href]="'mailto:' + site.email">{{ site.email }}</a>
-      @if (site.instagramUrl) { <a [href]="site.instagramUrl" target="_blank" rel="noopener">Instagram</a> }
     </div>
-    <!-- TODO: página de Términos y privacidad pendiente. -->
-    <div><b>Cuenta</b><a [href]="site.loginUrl">Ingresar</a><a [href]="site.signupUrl">Crear mi local</a></div>
+    <div><b>Cuenta</b><a [href]="site.loginUrl">Login</a><a [href]="site.signupUrl">Crear local</a></div>
   </div>
 </footer>
 
 <div class="sticky">
-  <a class="btn p" [href]="site.signupUrl">Crear mi local gratis</a>
-  <a class="btn wa" [href]="site.whatsappUrl" target="_blank" rel="noopener" aria-label="Hablar por WhatsApp">💬</a>
+  <a class="btn p" [href]="site.signupUrl">Empezar 14 días gratis</a>
 </div>

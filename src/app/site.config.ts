@@ -1,43 +1,38 @@
 /**
- * Configuración y textos de la landing de DogoSoft FastFood.
- * Precios: fuente única para tarjetas, comparativa y textos. Si cambian,
- * actualizar también el JSON-LD de src/index.html.
+ * Configuración y textos de la landing pública de DogoSoft.
+ * Precios: no fijar montos acá salvo sincronizar con GET /billing/plans en la app.
  */
 export const siteConfig = {
-  name: 'DogoSoft FastFood',
+  name: 'DogoSoft',
   brand: 'DogoSoft',
-  product: 'FastFood',
+  product: 'DogoSoft',
   email: 'contacto@dogosoft.com',
-  /** URL para crear el local / iniciar la prueba (app actual). */
   signupUrl: 'https://www.dogosoft.app/registro',
   loginUrl: 'https://www.dogosoft.app/login',
-  /** TODO: reemplazar por una carta pública de ejemplo cuando exista. */
+  subscriptionUrl: 'https://www.dogosoft.app/login',
   demoCartaUrl: '',
   whatsappUrl:
     'https://wa.me/5491121566878?text=' +
     encodeURIComponent('Hola, quiero saber más de DogoSoft'),
   whatsappLabel: '11 2156-6878',
-  /** WhatsApp de ventas con el mensaje del plan Enterprise (no tiene alta online). */
   enterpriseWhatsappUrl:
     'https://wa.me/5491121566878?text=' +
-    encodeURIComponent('Hola, quiero un presupuesto del plan Enterprise'),
-  /** TODO: usuario de Instagram pendiente. */
+    encodeURIComponent('Hola, quiero pedir presupuesto multisucursal Enterprise'),
   instagramUrl: '',
-  trialLabel: '1 mes',
-  prices: {
-    starter: 14900,
-    starterLabel: '$ 14.900',
-    proAgents: 68900,
-    proAgentsLabel: '$ 68.900'
-  }
+  trialDays: 14,
+  trialLabel: '14 días',
+  pricesInAppNote: 'Precios en pesos argentinos según catálogo vigente en la app.',
+  heroLegal:
+    'Prueba gratis 14 días. Después elegís plan desde Suscripción. Precios en pesos argentinos según catálogo vigente.'
 } as const;
 
 export interface Plan {
-  id: 'starter' | 'pro' | 'enterprise';
+  id: 'starter' | 'proAgents' | 'enterprise';
   name: string;
   tag?: string;
+  /** null = no mostrar monto fijo en la landing */
   price: string | null;
-  /** Plan sin alta online: el botón abre este link de contacto. */
+  priceHint?: string;
   contactUrl?: string;
   blurb: string;
   features: string[];
@@ -50,27 +45,32 @@ export const subscriptionPlans: Plan[] = [
   {
     id: 'starter',
     name: 'Starter',
-    price: siteConfig.prices.starterLabel,
-    blurb: 'Tu tienda online, pedidos por WhatsApp.',
-    features: ['Tienda con QR y link', 'Tus colores y tu logo', 'Sin comisión por pedido'],
-    cta: 'Empezar con Starter',
+    price: null,
+    priceHint: 'Ver planes en la app',
+    blurb: 'Carta o tienda online con link y QR. El pedido cierra por WhatsApp.',
+    features: [
+      'Carta / tienda online y QR',
+      'Tus colores y tu logo',
+      'Sin comisión por pedido en la web'
+    ],
+    cta: 'Solo carta online',
     highlighted: false,
     available: true
   },
   {
-    id: 'pro',
+    id: 'proAgents',
     name: 'Pro + Agents',
-    tag: '1 mes gratis',
-    price: siteConfig.prices.proAgentsLabel,
-    blurb: 'La gestión del negocio, el punto de venta, la tienda y los agentes. Elaboración, cocina y reparto si los usás.',
+    tag: '14 días gratis',
+    price: null,
+    priceHint: 'Ver planes en la app',
+    blurb: 'Todo el sistema: ventas, stock, compras, tesorería, reportes y modo Pro + Agents (/ia).',
     features: [
-      'Punto de venta y tienda online',
-      'Stock, caja y reportes',
-      'Agentes incluidos',
-      'Modo proveedor, en la misma suscripción',
-      'Sin comisión por pedido'
+      'POS, stock, compras y tesorería',
+      'Tienda online y pedidos en sistema',
+      'Agentes IA sobre tus datos reales',
+      'Modo proveedor según configuración'
     ],
-    cta: 'Probar 1 mes gratis',
+    cta: 'Empezar 14 días gratis',
     highlighted: true,
     available: true
   },
@@ -78,28 +78,180 @@ export const subscriptionPlans: Plan[] = [
     id: 'enterprise',
     name: 'Enterprise',
     price: null,
-    blurb: 'Para cadenas y franquicias. No tiene un precio publicado: escribinos y te armamos un presupuesto.',
-    features: ['Todo lo de Pro + Agents en cada local', 'Datos de todas las sucursales juntos', 'Sin comisión por pedido'],
-    cta: 'Pedir presupuesto',
+    priceHint: 'A presupuesto',
+    blurb: 'Cadenas y franquicias: licencias por local, consolidado multisucursal e implementación a medida.',
+    features: [
+      'Licencias por local',
+      'Consolidado multisucursal',
+      'Implementación y soporte a medida',
+      'Sin comisión por pedido en la web'
+    ],
+    cta: 'Pedir presupuesto multisucursal',
     contactUrl: siteConfig.enterpriseWhatsappUrl,
     highlighted: false,
     available: true
   }
 ];
 
-export const landingFaqs = [
-  { q: '¿Tengo que instalar algo?', a: 'No. Entrás desde el navegador en la compu, la tablet o el celular.' },
-  { q: '¿Cómo funciona el mes gratis?', a: 'Al crear tu local probás Pro + Agents durante 1 mes.' },
-  { q: '¿Qué planes hay?', a: 'Starter a $ 14.900 por mes, o Pro + Agents a $ 68.900 por mes. Enterprise no tiene precio de lista: se arma un presupuesto.' },
-  { q: '¿Me cobran comisión por cada pedido?', a: 'No. Pagás el plan por mes y lo que vendés por la tienda es tuyo.' },
-  { q: '¿Cómo me pagan los clientes de la tienda?', a: 'Con Mercado Pago o por transferencia, desde la misma tienda o carta.' },
-  { q: '¿Sirve si no vendo comida?', a: 'Sí. Es un sistema de gestión para comercios y para quienes elaboran y venden. El punto de venta, el stock, la caja y la tienda online sirven para vender productos. Cocina y reparto se usan solo si tu negocio los necesita.' },
-  { q: '¿Sirve para un kiosco?', a: 'Sí. El tipo de comercio se elige aparte de a quién le vendés. Un kiosco o un comercio de productos tiene códigos de barra, stock, fiado y precios por lista.' },
-  { q: '¿Vendo a otros negocios, me sirve?', a: 'Sí. El modo proveedor es para quien elabora o abastece a otros comercios. No es otra licencia: es una configuración del mismo sistema. Tiene un punto de venta distinto, registro de clientes y funciones de proveedor.' },
-  { q: '¿Se conecta con Rappi o PedidosYa?', a: 'Todavía no. Hoy tus clientes piden directo en tu carta, sin comisión.' },
-  { q: '¿Hace factura electrónica (AFIP)?', a: 'Todavía no está incluida. Está entre lo próximo que viene.' },
+export const trialPaths = [
   {
-    q: '¿Tengo varias sucursales, me sirve?',
-    a: 'Sí, con Enterprise. No tiene un precio publicado: escribinos por WhatsApp y te armamos un presupuesto para tus sucursales.'
+    title: 'Gestionar mi local y vender',
+    text: 'Trial 14 días de Pro + Agents: operación completa y agentes IA.',
+    cta: 'Empezar 14 días gratis',
+    primary: true
+  },
+  {
+    title: 'Solo carta o tienda online',
+    text: 'Trial 14 días de Starter: presencia web y cierre por WhatsApp.',
+    cta: 'Solo carta online',
+    primary: false
+  }
+] as const;
+
+export const landingRubros = [
+  {
+    icon: 'restaurant',
+    title: 'Gastronomía',
+    text: 'Cocina, mesas, delivery y pedidos con estados. Agente IA Jefe de cocina.'
+  },
+  {
+    icon: 'storefront',
+    title: 'Kiosco',
+    text: 'Venta rápida en mostrador (POS). Sin cocina obligatoria.'
+  },
+  {
+    icon: 'store',
+    title: 'Multirubro',
+    text: 'POS + tienda online (link/QR) y promociones. En IA lo atiende el Encargado.'
+  },
+  {
+    icon: 'shopping_basket',
+    title: 'Minimercado',
+    text: 'Códigos EAN, góndola, mermas y foco en stock y reposición.'
+  },
+  {
+    icon: 'handshake',
+    title: 'Solo negocios (B2B)',
+    text: 'Venta a comercios, clientes mayoristas, elaboración y POS proveedor.'
+  }
+] as const;
+
+export const landingModuleGroups = [
+  {
+    title: 'Vender',
+    icon: 'point_of_sale',
+    items: [
+      'Punto de venta (POS) y registro de ventas',
+      'Pedidos (gastronomía / delivery según perfil)',
+      'Tienda online y carta pública (link y QR)',
+      'Clientes, fiado y delivery'
+    ]
+  },
+  {
+    title: 'Stock y compras',
+    icon: 'inventory_2',
+    items: [
+      'Inventario, ajustes, mermas y conteos',
+      'Proveedores y órdenes de compra',
+      'Listas de precio de compra',
+      'Recetas y productos elaborados (según configuración)'
+    ]
+  },
+  {
+    title: 'Precios y promos',
+    icon: 'sell',
+    items: [
+      'Listas de precios y márgenes',
+      'Promos por producto y del comercio (según rubro)'
+    ]
+  },
+  {
+    title: 'Dinero y control',
+    icon: 'account_balance_wallet',
+    items: [
+      'Caja y sesiones',
+      'Tesorería, movimientos y pagos a proveedores',
+      'Reportes'
+    ]
+  },
+  {
+    title: 'Integraciones',
+    icon: 'hub',
+    items: [
+      'Mercado Pago',
+      'ARCA / facturación (cuando el local está configurado)',
+      'WhatsApp para cierre de pedidos en Starter'
+    ]
+  }
+] as const;
+
+export const agentsSection = {
+  title: 'Pro + Agents: tu equipo digital, con reglas',
+  lead: 'En Pro + Agents trabajás en modo chat (/ia) con agentes por rol: Encargado, Vendedor, Pedidos (si aplica), Jefe de cocina o Depósito, Compras y Contador. Las acciones respetan tu rol y permisos en DogoSoft.',
+  bullets: [
+    'Vista Clásica (menú tradicional) y Pro + Agents (chat + las mismas pantallas reales).',
+    'Los agentes consultan datos reales; no inventan cifras.',
+    'Cambios sensibles quedan en tarjetas para aprobar o confirmar — no se ejecutan solos.',
+    'Cupo semanal de créditos de IA (reinicio los lunes). Sin cupo, el chat se pausa; la operación en vista Clásica sigue.',
+    'Carga de compra con foto de factura, guía paso a paso y panel de aprobaciones pendientes.'
+  ],
+  trust: 'Vos seguís al mando. La IA propone; vos confirmás.'
+} as const;
+
+export const planComparisonRows: { feature: string; starter: string; proAgents: string }[] = [
+  { feature: 'Carta / tienda online + QR', starter: 'Sí', proAgents: 'Sí' },
+  { feature: 'Cierre pedido web', starter: 'WhatsApp', proAgents: 'Pedidos en sistema (según config)' },
+  { feature: 'POS, stock, compras, tesorería', starter: 'No (gestión interna limitada)', proAgents: 'Sí' },
+  { feature: 'Agentes IA en /ia', starter: 'No', proAgents: 'Sí' },
+  { feature: 'Trial gratis', starter: '14 días', proAgents: '14 días' }
+];
+
+export const commercialPlansTable: {
+  plan: string;
+  audience: string;
+  includes: string;
+  excludes: string;
+}[] = [
+  {
+    plan: 'Starter',
+    audience: 'Quien solo quiere presencia online',
+    includes: 'Carta o tienda online con link y QR. En Starter el pedido cierra por WhatsApp.',
+    excludes: 'POS/stock/compras operativos, agentes IA, Pro + Agents'
+  },
+  {
+    plan: 'Pro + Agents',
+    audience: 'Operación completa del local',
+    includes:
+      'Todo el sistema (ventas, stock, compras, precios, tesorería, reportes, integraciones según config) + modo Pro + Agents (/ia): chats por rol con herramientas sobre datos reales.',
+    excludes: '—'
+  },
+  {
+    plan: 'Enterprise',
+    audience: 'Cadenas y franquicias',
+    includes: 'Licencias por local, consolidado multisucursal, implementación y soporte a medida.',
+    excludes: 'Precio fijo en landing (presupuesto por contacto)'
+  }
+];
+
+export const landingFaqs = [
+  {
+    q: '¿Qué incluye la prueba gratis?',
+    a: '14 días según el camino que elijas al crear el local: Pro + Agents (operación completa) o Starter (solo carta / tienda online).'
+  },
+  {
+    q: '¿Starter tiene caja y stock?',
+    a: 'No es el foco. Starter es carta o tienda con cierre del pedido por WhatsApp, sin POS ni agentes IA.'
+  },
+  {
+    q: '¿La IA hace cambios sola?',
+    a: 'No en temas sensibles. Propone acciones con tus datos reales y espera tu aprobación o confirmación.'
+  },
+  {
+    q: '¿Hay plan para varias sucursales?',
+    a: 'Sí, Enterprise. Pedí presupuesto multisucursal por WhatsApp; no hay checkout automático en la web.'
+  },
+  {
+    q: '¿Cuánto cuesta?',
+    a: 'Los montos vigentes están en la app, en Suscripción / catálogo de planes en pesos argentinos.'
   }
 ];
