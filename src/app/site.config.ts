@@ -1,6 +1,6 @@
 /**
  * Configuración y textos de la landing pública de DogoSoft.
- * Precios: no fijar montos acá salvo sincronizar con GET /billing/plans en la app.
+ * Precios: fuente única para tarjetas, comparativa y SEO. Alinear con Suscripción / GET /billing/plans.
  */
 export const siteConfig = {
   name: 'DogoSoft',
@@ -21,9 +21,16 @@ export const siteConfig = {
   instagramUrl: '',
   trialDays: 14,
   trialLabel: '14 días',
-  pricesInAppNote: 'Precios en pesos argentinos según catálogo vigente en la app.',
+  prices: {
+    starter: 14900,
+    starterLabel: '$ 14.900',
+    proAgents: 68900,
+    proAgentsLabel: '$ 68.900'
+  },
+  pricesInAppNote:
+    'Precios mensuales en pesos argentinos (ARS). Starter y Pro + Agents se muestran abajo; el detalle final lo confirmás en Suscripción dentro de la app.',
   heroLegal:
-    'Prueba gratis 14 días. Después elegís plan desde Suscripción. Precios en pesos argentinos según catálogo vigente.'
+    'Prueba gratis 14 días. Después elegís plan desde Suscripción. Starter desde $ 14.900/mes · Pro + Agents $ 68.900/mes (ARS, catálogo vigente).'
 } as const;
 
 export interface Plan {
@@ -45,8 +52,7 @@ export const subscriptionPlans: Plan[] = [
   {
     id: 'starter',
     name: 'Starter',
-    price: null,
-    priceHint: 'Ver planes en la app',
+    price: siteConfig.prices.starterLabel,
     blurb: 'Carta o tienda online con link y QR. El pedido cierra por WhatsApp.',
     features: [
       'Carta / tienda online y QR',
@@ -61,8 +67,7 @@ export const subscriptionPlans: Plan[] = [
     id: 'proAgents',
     name: 'Pro + Agents',
     tag: '14 días gratis',
-    price: null,
-    priceHint: 'Ver planes en la app',
+    price: siteConfig.prices.proAgentsLabel,
     blurb: 'Todo el sistema: ventas, stock, compras, tesorería, reportes y modo Pro + Agents (/ia).',
     features: [
       'POS, stock, compras y tesorería',
@@ -96,13 +101,13 @@ export const subscriptionPlans: Plan[] = [
 export const trialPaths = [
   {
     title: 'Gestionar mi local y vender',
-    text: 'Trial 14 días de Pro + Agents: operación completa y agentes IA.',
+    text: `Trial 14 días de Pro + Agents: operación completa y agentes IA. Luego ${siteConfig.prices.proAgentsLabel}/mes.`,
     cta: 'Empezar 14 días gratis',
     primary: true
   },
   {
     title: 'Solo carta o tienda online',
-    text: 'Trial 14 días de Starter: presencia web y cierre por WhatsApp.',
+    text: `Trial 14 días de Starter: presencia web y cierre por WhatsApp. Luego ${siteConfig.prices.starterLabel}/mes.`,
     cta: 'Solo carta online',
     primary: false
   }
@@ -203,7 +208,12 @@ export const planComparisonRows: { feature: string; starter: string; proAgents: 
   { feature: 'Cierre pedido web', starter: 'WhatsApp', proAgents: 'Pedidos en sistema (según config)' },
   { feature: 'POS, stock, compras, tesorería', starter: 'No (gestión interna limitada)', proAgents: 'Sí' },
   { feature: 'Agentes IA en /ia', starter: 'No', proAgents: 'Sí' },
-  { feature: 'Trial gratis', starter: '14 días', proAgents: '14 días' }
+  { feature: 'Trial gratis', starter: '14 días', proAgents: '14 días' },
+  {
+    feature: 'Precio mensual (ARS)',
+    starter: siteConfig.prices.starterLabel,
+    proAgents: siteConfig.prices.proAgentsLabel
+  }
 ];
 
 export const commercialPlansTable: {
@@ -252,6 +262,6 @@ export const landingFaqs = [
   },
   {
     q: '¿Cuánto cuesta?',
-    a: 'Los montos vigentes están en la app, en Suscripción / catálogo de planes en pesos argentinos.'
+    a: `Starter ${siteConfig.prices.starterLabel}/mes y Pro + Agents ${siteConfig.prices.proAgentsLabel}/mes (ARS). Enterprise es presupuesto multisucursal. Los valores finales los ves en Suscripción al activar el plan.`
   }
 ];

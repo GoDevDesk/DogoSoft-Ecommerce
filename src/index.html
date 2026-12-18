@@ -47,8 +47,10 @@
     "inLanguage": "es-AR",
     "description": "Sistema cloud multi-tenant para comercios: POS, stock, compras, tesorería y tienda online. Pro + Agents incluye asistentes IA sobre datos reales con aprobación humana.",
     "offers": [
-      { "@type": "Offer", "name": "Starter", "priceCurrency": "ARS", "description": "Carta o tienda online. Precio según catálogo vigente en la app." },
-      { "@type": "Offer", "name": "Pro + Agents", "priceCurrency": "ARS", "description": "Operación completa y agentes IA. Prueba 14 días. Precio según catálogo en la app." },
+      { "@type": "Offer", "name": "Starter", "price": "14900", "priceCurrency": "ARS", "description": "Carta o tienda online. $ 14.900 por mes. Prueba 14 días.",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "14900", "priceCurrency": "ARS", "unitText": "MONTH" } },
+      { "@type": "Offer", "name": "Pro + Agents", "price": "68900", "priceCurrency": "ARS", "description": "Operación completa y agentes IA. $ 68.900 por mes. Prueba 14 días.",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "68900", "priceCurrency": "ARS", "unitText": "MONTH" } },
       { "@type": "Offer", "name": "Enterprise", "priceCurrency": "ARS", "description": "Multisucursal. Presupuesto por contacto." }
     ]
   }
@@ -62,7 +64,7 @@
       { "@type": "Question", "name": "¿Starter tiene caja y stock?", "acceptedAnswer": { "@type": "Answer", "text": "No es el foco; es carta/tienda con cierre por WhatsApp." } },
       { "@type": "Question", "name": "¿La IA hace cambios sola?", "acceptedAnswer": { "@type": "Answer", "text": "No en temas sensibles; propone y espera aprobación o confirmación." } },
       { "@type": "Question", "name": "¿Hay plan para varias sucursales?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, Enterprise con presupuesto multisucursal." } },
-      { "@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": { "@type": "Answer", "text": "Ver planes en la app / catálogo vigente en ARS." } }
+      { "@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": { "@type": "Answer", "text": "Starter $ 14.900/mes y Pro + Agents $ 68.900/mes en ARS. Enterprise es presupuesto. Confirmá en Suscripción dentro de la app." } }
     ]
   }
   </script>
